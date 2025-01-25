@@ -54,11 +54,13 @@ export const FormRow = memo(
 
     if (renderField) {
       return (
-        <View className="w-full flex-row p-1 px-2 gap-2 h-[70]">
-          <View className="w-7/12 justify-center bg-slate-50 rounded-md px-2">
-            <Text className="sm:text-sm md:text-xl text-blue-500">{label}</Text>
+        <View className="w-full h-[50] flex-row justify-evenly py-[2]">
+          <View className="w-[56%] h-[46] justify-center bg-slate-50 rounded-md">
+            <Text className="sm:text-sm md:text-xl text-slate-800 font-bold pl-2">
+              {label}
+            </Text>
           </View>
-          <View className="w-5/12 bg-slate-50 rounded-md justify-center p-2">
+          <View className="w-[40%] h-[46] bg-slate-50 rounded-md justify-center">
             {renderField}
           </View>
         </View>

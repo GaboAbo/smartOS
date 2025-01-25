@@ -9,7 +9,7 @@ interface PickerFieldProps {
 const PickerField = memo(({ value, onValueChange }: PickerFieldProps) => {
   return (
     <Picker
-      style={{ }}
+      style={{ height: 60 }}
       selectedValue={value}
       onValueChange={onValueChange}
       mode="dropdown"

@@ -13,7 +13,7 @@ export const ClientDetail = ({ label, value }: ClientDetailProps) => {
         <Text className={header.sub}>{label}</Text>
       </View>
       <View className={`w-[74%] ${container.cell}`}>
-        <Text className={text.blue}>{value}</Text>
+        <Text className={text.base}>{value}</Text>
       </View>
     </View>
   );

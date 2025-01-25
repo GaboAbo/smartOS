@@ -2,8 +2,8 @@ import AxiosInstance from "./axiosInstance";
 
 export interface Order {
   id?: number;
-  client_name?: string;
-  status?: string;
+  client_name: string;
+  status: string;
 }
 
 export interface Protocol {
@@ -17,9 +17,10 @@ export interface DetailedOrder extends Order {
   maintenance_protocols?: Protocol[];
 }
 
-export const fetchAllOrders = async (): Promise<Order> => {
-  const response = await AxiosInstance.get<Order>(`device/order`);
-  return response.data;
+export const fetchAllOrders = async (): Promise<Order[]> => {
+  const response = await AxiosInstance.get<Order | Order[]>(`device/order`);
+  const data = response.data;
+  return Array.isArray(data) ? data : [data];
 };
 
 export const fetchOrderById = async (id: number): Promise<DetailedOrder> => {

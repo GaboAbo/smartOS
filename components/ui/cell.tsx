@@ -1,7 +1,7 @@
 import { Text, View } from "react-native";
 
 interface CellProps {
-  label: string | number;
+  label?: string | number;
   width: string;
   title: boolean;
 }

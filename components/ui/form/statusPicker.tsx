@@ -17,9 +17,7 @@ const StatusPicker = memo(({ value, onValueChange }: PickerProps) => {
             Estado
           </Text>
         </View>
-        <View
-          className={`w-[74%] h-full bg-slate-50 rounded-md justify-center`}
-        >
+        <View className={`w-[74%] h-[50] bg-slate-50`}>
           <Picker
             selectedValue={value}
             onValueChange={onValueChange}

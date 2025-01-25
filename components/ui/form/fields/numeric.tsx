@@ -11,13 +11,16 @@ const NumericInputField = memo(
   ({ value, onValueChange }: TextInputFieldProps) => {
     return (
       <TextInput
-        className={text_input.basic}
+        className={`${text_input.basic} h-[44]`}
         value={value}
         onChangeText={onValueChange}
         keyboardType="numeric"
+        placeholder="Ingrese valor"
       />
     );
   },
 );
+
+NumericInputField.displayName = "NumericInputField";
 
 export default NumericInputField;

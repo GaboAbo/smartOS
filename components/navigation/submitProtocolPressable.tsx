@@ -5,6 +5,7 @@ import {
   updateProtocol,
 } from "@/src/api/protocolService";
 import { router } from "expo-router";
+import { pressable, text } from "@/src/styles";
 
 interface SubmitProps {
   id: number;
@@ -34,11 +35,8 @@ export const SubmitProtocolPressable = ({
     <View
       className={`${style} absolute bottom-0 justify-center bg-slate-50 rounded-md h-16`}
     >
-      <Pressable
-        onPress={handleSubmit}
-        className="bg-blue-500 w-full rounded-md my-1 h-full justify-center"
-      >
-        <Text className="text-center text-2xl text-white">Guardar</Text>
+      <Pressable onPress={handleSubmit} className={pressable.submit}>
+        <Text className={text.pressable}>Guardar</Text>
       </Pressable>
     </View>
   );

@@ -15,6 +15,7 @@ import { LoadingScreen } from "@/components/ui/loadingScreen";
 import { DeviceCard } from "@/components/ui/device/deviceCard";
 import DeviceStatus from "@/components/ui/form/fields/status";
 import Location from "@/components/ui/form/fields/location";
+import { Header } from "@/components/ui/header";
 
 const formModules = {
   endoscope: () => import("@/src/forms/endoscope"),
@@ -76,10 +77,12 @@ export default function Maintenance() {
 
   return (
     <View className="h-full">
+      <Header title text="Informacion de equipo" />
       <DeviceCard
         part_number={deviceInfo?.device_model}
         serial_number={deviceInfo?.device_serial}
       />
+      <Header title text="Protocolo de inspeccion" />
       <DeviceStatus
         value={deviceInfo?.status || "OPSO"}
         onValueChange={(newValue) => updateData("status", newValue)}

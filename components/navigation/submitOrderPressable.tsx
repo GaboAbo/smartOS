@@ -1,6 +1,7 @@
 import { Alert, Pressable, Text, View } from "react-native";
 import { Order, updateOrder } from "@/src/api/orderService";
 import { router } from "expo-router";
+import { pressable, text } from "@/src/styles";
 
 interface SubmitProps {
   id: number;
@@ -20,11 +21,8 @@ export const SubmitPressable = ({ id, order, style }: SubmitProps) => {
     <View
       className={`${style} sticky justify-center bg-slate-50 rounded-md h-16`}
     >
-      <Pressable
-        onPress={handleSubmit}
-        className="bg-blue-500 w-full rounded-md my-1 h-full justify-center"
-      >
-        <Text className="text-center text-2xl text-white">Guardar Orden</Text>
+      <Pressable onPress={handleSubmit} className={pressable.submit}>
+        <Text className={text.pressable}>Guardar Orden</Text>
       </Pressable>
     </View>
   );

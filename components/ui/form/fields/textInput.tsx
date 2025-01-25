@@ -10,9 +10,10 @@ interface TextInputFieldProps {
 const TextInputField = memo(({ value, onValueChange }: TextInputFieldProps) => {
   return (
     <TextInput
-      className={text_input.basic}
+      className={`${text_input.basic} h-[48]`}
       value={value}
       onChangeText={onValueChange}
+      placeholder="Ingrese campo"
     />
   );
 });

@@ -39,16 +39,23 @@ export const DeviceFilter = ({ isVisible, onClose }: ModalProps) => {
             onPress={() => setCompleted(!completed)}
             className={`${selector.disable} ${completed ? selector.enable : ""}`}
           >
-            <Text className={text.base}>Completada</Text>
+            <Text
+              className={`${completed ? text.selector_e : text.selector_d}`}
+            >
+              Completada
+            </Text>
           </Pressable>
           <Pressable
             onPress={() => setDelayed(!delayed)}
             className={`${selector.disable} ${delayed ? selector.enable : ""}`}
           >
-            <Text className={text.base}>En espera</Text>
+            <Text className={`${delayed ? text.selector_e : text.selector_d}`}>
+              En espera
+            </Text>
           </Pressable>
           <NavPressable
-            title="Guardar filtro"
+            addstyle="mt-8"
+            title="Guardar Filtros"
             onPress={onClose}
             disabled={false}
           />

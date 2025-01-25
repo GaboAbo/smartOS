@@ -1,4 +1,4 @@
-import { View, Text } from "react-native";
+import { View, Text, ScrollView } from "react-native";
 import { useCallback, useEffect, useState } from "react";
 
 import { FormRow } from "./formRow";
@@ -64,7 +64,7 @@ export const FormLayout = ({ id, deviceInfo, formData }: FormLayoutProps) => {
           title="Anterior"
           onPress={handlePrevious}
           disabled={currentSectionIndex === 0}
-          style="w-1/3"
+          addstyle="w-1/3"
         />
         <Text className={text.information}>
           Seccion {currentSectionIndex + 1} de {formData.length}
@@ -73,19 +73,21 @@ export const FormLayout = ({ id, deviceInfo, formData }: FormLayoutProps) => {
           title="Siguiente"
           onPress={handleNext}
           disabled={currentSectionIndex === formData.length - 1}
-          style="w-1/3"
+          addstyle="w-1/3"
         />
       </View>
       <View className={container.section}>
-        {currentSectionForm.map((field, index) => (
-          <FormRow
-            key={field.id}
-            label={field.name}
-            field={field.field}
-            value={field.value}
-            onValueChange={(newValue) => handleValueChange(index, newValue)}
-          />
-        ))}
+        <ScrollView>
+          {currentSectionForm.map((field, index) => (
+            <FormRow
+              key={field.id}
+              label={field.name}
+              field={field.field}
+              value={field.value}
+              onValueChange={(newValue) => handleValueChange(index, newValue)}
+            />
+          ))}
+        </ScrollView>
       </View>
       <SubmitProtocolPressable
         style="w-full"
